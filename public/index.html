@@ -1,124 +1,218 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
-		/>
-		<title>Ultraviolet | Sophisticated Web Proxy</title>
-		<meta
-			name="description"
-			content="Ultraviolet is a highly sophisticated proxy used for evading internet censorship or accessing websites in a controlled sandbox using the power of service-workers. Unblock sites today!"
-		/>
-		<meta
-			name="keywords"
-			content="proxy, web proxy, ultraviolet, service workers, unblock websites, unblock chromebook, free web proxy, proxy list, proxy sites, un block chromebook, online proxy, proxy server, proxysite, proxy youtube, bypass securly, bypass iboss, bypass lightspeed filter, holy unblocker, chromebooks, titanium network, unblock youtube, youtube proxy, unblocked youtube, youtube unblocked"
-		/>
-		<meta
-			name="theme-color"
-			media="(prefers-color-scheme: dark)"
-			content="#434c5e"
-		/>
-		<meta name="googlebot" content="index, follow, snippet" />
-		<link rel="shortcut icon" content="favicon.ico" />
-		<link rel="stylesheet" href="index.css" />
-		
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+<style>
+  :root { --accent: #8b5cf6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff; overflow-x: hidden; background: #0a0a18;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  /* ---------- backgrounds ---------- */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; transition: background .6s; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; animation: float 18s ease-in-out infinite; will-change: transform; }
+  .b1 { width: 460px; height: 460px; top: -120px; left: -100px; }
+  .b2 { width: 420px; height: 420px; bottom: -120px; right: -80px; animation-delay: -6s; }
+  .b3 { width: 320px; height: 320px; top: 40%; left: 55%; animation-delay: -12s; opacity: .35; }
+  @keyframes float {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(60px,-40px) scale(1.1); }
+    66% { transform: translate(-40px,50px) scale(.95); }
+  }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
 
-		<script src="baremux/index.js"></script>
-		<script src="uv/uv.bundle.js"></script>
-		<script src="uv/uv.config.js"></script>
+  body[data-bg="aurora"]  .bg { background: #0a0a18; }
+  body[data-bg="aurora"]  .b1 { background: #6d28d9; } body[data-bg="aurora"] .b2 { background: #2563eb; } body[data-bg="aurora"] .b3 { background: #c026d3; }
+  body[data-bg="sunset"]  .bg { background: linear-gradient(160deg,#1f1147,#4a1942 50%,#7c2d12); }
+  body[data-bg="sunset"]  .b1 { background: #f97316; } body[data-bg="sunset"] .b2 { background: #db2777; } body[data-bg="sunset"] .b3 { background: #fbbf24; }
+  body[data-bg="ocean"]   .bg { background: linear-gradient(160deg,#021526,#03396c 60%,#0a6e8a); }
+  body[data-bg="ocean"]   .b1 { background: #06b6d4; } body[data-bg="ocean"] .b2 { background: #1d4ed8; } body[data-bg="ocean"] .b3 { background: #14b8a6; }
+  body[data-bg="neon"]    .bg { background: #05010f; }
+  body[data-bg="neon"]    .b1 { background: #ff00c8; } body[data-bg="neon"] .b2 { background: #00e5ff; } body[data-bg="neon"] .b3 { background: #7CFF00; opacity:.2; }
+  body[data-bg="galaxy"] .blob, body[data-bg="matrix"] .blob { display: none; }
+  body[data-bg="galaxy"] #fx, body[data-bg="matrix"] #fx { display: block; }
+  body[data-bg="galaxy"] .bg { background: radial-gradient(circle at 50% 100%, #1e1b4b, #020617 70%); }
+  body[data-bg="matrix"] .bg { background: #000; }
 
-		<script type="application/ld+json">
-			{
-				"@context": "https://schema.org",
-				"@type": "FAQPage",
-				"mainEntity": [
-					{
-						"@type": "Question",
-						"name": "What is Ultraviolet (Web Proxy)?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Highly sophisticated proxy used for evading internet censorship or accessing websites in a controlled sandbox using the power of service-workers and more!"
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "How do I unblock sites using Ultraviolet?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Simply head to an official site featuring Ultraviolet such as Holy Unblocker or Incognito! You can also self-host Ultraviolet on your own web server for maximum privacy."
-						}
-					},
-					{
-						"@type": "Question",
-						"name": "What if Ultraviolet is blocked or not working?",
-						"acceptedAnswer": {
-							"@type": "Answer",
-							"text": "Join the Titanium Network Discord at discord.gg/unblock!"
-						}
-					}
-				]
-			}
-		</script>
-	</head>
+  /* ---------- content ---------- */
+  .clock { font-size: clamp(3.5rem, 12vw, 6rem); font-weight: 200; letter-spacing: -2px; line-height: 1; text-shadow: 0 4px 30px rgba(0,0,0,.4); }
+  .greet { margin-top: 8px; font-size: 1.15rem; color: rgba(255,255,255,.7); }
+  form { width: min(680px, 92vw); margin-top: 36px; position: relative; }
+  #uv-address {
+    width: 100%; padding: 20px 28px 20px 58px; font-size: 1.1rem; color: #fff;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px; outline: none;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    transition: all .25s;
+  }
+  #uv-address::placeholder { color: rgba(255,255,255,.5); }
+  #uv-address:focus { background: rgba(255,255,255,.14); border-color: var(--accent); box-shadow: 0 0 0 5px rgba(139,92,246,.25), 0 10px 40px rgba(0,0,0,.35); }
+  .icon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; opacity: .6; pointer-events: none; }
 
-	<body>
-		<div
-			title="Ultraviolet Logo"
-			class="flex-center logo-wrapper header-center"
-		>
-			<img class="logo" src="uv.png" alt="Ultraviolet" />
-			<h1>Ultraviolet | TN</h1>
-		</div>
-		<div class="flex-center desc left-margin">
-			<p>
-				Ultraviolet is highly sophisticated proxy used for evading internet
-				censorship.
-			</p>
-		</div>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 12px; width: min(720px, 92vw); margin-top: 34px; }
+  .tile {
+    display: flex; flex-direction: column; align-items: center; gap: 9px;
+    padding: 16px 6px; border-radius: 20px; cursor: pointer; color: #fff;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    font-size: .82rem; transition: all .2s; user-select: none;
+  }
+  .tile:hover { transform: translateY(-4px); background: rgba(139,92,246,.3); border-color: rgba(167,139,250,.6); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .tile .ico { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-weight: 700; font-size: 1.1rem; }
 
-		<form id="uv-form" class="flex-center">
-			<input
-				id="uv-search-engine"
-				value="https://www.google.com/search?q=%s"
-				type="hidden"
-			/>
-			<input id="uv-address" type="text" placeholder="Search the web freely" />
-		</form>
-		<div class="desc left-margin">
-			<p id="uv-error"></p>
-			<pre id="uv-error-code"></pre>
-		</div>
-		<footer>
-			<div>
-				<a
-					title="The TitaniumNetwork GitHub organization"
-					href="https://github.com/titaniumnetwork-dev"
-					>TitaniumNetwork</a
-				>
-				<a title="The TitaniumNetwork Discord" href="https://discord.gg/unblock"
-					>Discord</a
-				>
-				<a
-					title="The TompHTTP GitHub organization"
-					href="https://github.com/tomphttp"
-					>TompHTTP</a
-				>
-				<a
-					title="The official deployment repository for Ultraviolet"
-					href="https://github.com/titaniumnetwork-dev/Ultraviolet-App"
-					>GitHub</a
-				>
-				<a title="License information" href="credits.html">Credits</a>
-			</div>
-			<div>
-				<span>Ultraviolet &copy; TN 2023</span>
-			</div>
-		</footer>
-		<iframe style="display: none" id="uv-frame"></iframe>
-		<script src="register-sw.js"></script>
-		<script src="search.js"></script>
-		<script src="index.js"></script>
-	</body>
+  #uv-error, #uv-error-code { color: #fca5a5; font-size: .85rem; margin-top: 14px; text-align: center; max-width: 90vw; white-space: pre-wrap; }
+  .foot { position: fixed; bottom: 14px; left: 0; right: 0; text-align: center; font-size: .8rem; color: rgba(255,255,255,.55); letter-spacing: .3px; pointer-events: none; }
+  .foot b { color: #a78bfa; font-weight: 600; }
+
+  /* background picker */
+  #bgBtn {
+    position: fixed; bottom: 16px; right: 16px; width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.1); color: #fff;
+    font-size: 1.3rem; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  #bgMenu {
+    position: fixed; bottom: 70px; right: 16px; display: none; flex-direction: column; gap: 6px;
+    padding: 10px; border-radius: 16px; background: rgba(15,15,30,.85); border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  #bgMenu.open { display: flex; }
+  #bgMenu button {
+    padding: 9px 18px; border-radius: 10px; border: 0; cursor: pointer; text-align: left;
+    background: transparent; color: #fff; font-size: .9rem;
+  }
+  #bgMenu button:hover, #bgMenu button.on { background: rgba(139,92,246,.4); }
+</style>
+</head>
+<body data-bg="aurora">
+  <div class="bg">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <canvas id="fx"></canvas>
+  </div>
+
+  <div class="clock" id="clock">--:--</div>
+  <div class="greet" id="greet">Hello</div>
+
+  <form id="uv-form">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="uv-address" type="text" placeholder="Search Google or type a URL  ( / )" autocomplete="off" autofocus>
+    <input id="uv-search-engine" value="https://www.google.com/search?q=%s" type="hidden">
+  </form>
+
+  <div class="grid">
+    <a class="tile" onclick="go('https://www.youtube.com')"><span class="ico" style="background:#ef4444">▶</span>YouTube</a>
+    <a class="tile" onclick="go('https://www.google.com')"><span class="ico" style="background:#3b82f6">G</span>Google</a>
+    <a class="tile" onclick="go('https://chatgpt.com')"><span class="ico" style="background:#10a37f">AI</span>ChatGPT</a>
+    <a class="tile" onclick="go('https://www.netflix.com')"><span class="ico" style="background:#b91c1c">N</span>Netflix</a>
+    <a class="tile" onclick="go('https://discord.com/app')"><span class="ico" style="background:#5865f2">D</span>Discord</a>
+    <a class="tile" onclick="go('https://www.twitch.tv')"><span class="ico" style="background:#7c3aed">T</span>Twitch</a>
+    <a class="tile" onclick="go('https://open.spotify.com')"><span class="ico" style="background:#16a34a">♫</span>Spotify</a>
+    <a class="tile" onclick="go('https://www.tiktok.com')"><span class="ico" style="background:#111827">♪</span>TikTok</a>
+    <a class="tile" onclick="go('https://www.instagram.com')"><span class="ico" style="background:#d946ef">◎</span>Instagram</a>
+    <a class="tile" onclick="go('https://www.wikipedia.org')"><span class="ico" style="background:#64748b">W</span>Wikipedia</a>
+    <a class="tile" onclick="go('https://www.reddit.com')"><span class="ico" style="background:#f97316">R</span>Reddit</a>
+    <a class="tile" onclick="go('https://translate.google.com')"><span class="ico" style="background:#0ea5e9">文</span>Translate</a>
+  </div>
+
+  <p id="uv-error"></p>
+  <pre id="uv-error-code"></pre>
+  <div class="foot">Under the supervision of <b>M. Mohamed Kasem</b></div>
+
+  <button id="bgBtn" title="Change background" type="button">🎨</button>
+  <div id="bgMenu">
+    <button data-bg="aurora">Aurora</button>
+    <button data-bg="galaxy">Galaxy</button>
+    <button data-bg="sunset">Sunset</button>
+    <button data-bg="ocean">Ocean</button>
+    <button data-bg="matrix">Matrix</button>
+    <button data-bg="neon">Neon</button>
+  </div>
+
+  <script>
+    function go(url) {
+      document.getElementById("uv-address").value = url;
+      document.getElementById("uv-form").requestSubmit();
+    }
+    function tick() {
+      const d = new Date();
+      document.getElementById("clock").textContent = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const h = d.getHours();
+      document.getElementById("greet").textContent =
+        h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    }
+    tick(); setInterval(tick, 1000);
+
+    // "/" focuses search
+    document.addEventListener("keydown", function (e) {
+      const a = document.getElementById("uv-address");
+      if (e.key === "/" && document.activeElement !== a) { e.preventDefault(); a.focus(); }
+    });
+
+    // ---------- background switcher + canvas effects ----------
+    const body = document.body, cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+    let raf = 0, stars = [], cols = [], drops = [];
+    function size() { cv.width = innerWidth; cv.height = innerHeight; }
+    addEventListener("resize", function () { size(); init(); });
+
+    function init() {
+      stars = Array.from({ length: 120 }, function () {
+        return { x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.6 + .3, s: Math.random() * .4 + .05 };
+      });
+      cols = Math.floor(cv.width / 16);
+      drops = Array(cols).fill(0).map(function () { return Math.random() * -50; });
+    }
+    function galaxy() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#fff";
+      stars.forEach(function (s) {
+        s.y += s.s; if (s.y > cv.height) { s.y = 0; s.x = Math.random() * cv.width; }
+        ctx.globalAlpha = .4 + Math.abs(Math.sin((s.x + s.y) / 60)) * .6;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(galaxy);
+    }
+    let last = 0;
+    function matrix(t) {
+      if (t - last > 55) {
+        last = t;
+        ctx.fillStyle = "rgba(0,0,0,.08)"; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = "#22c55e"; ctx.font = "15px monospace";
+        for (let i = 0; i < drops.length; i++) {
+          ctx.fillText(String.fromCharCode(0x30A0 + Math.random() * 96), i * 16, drops[i] * 16);
+          if (drops[i] * 16 > cv.height && Math.random() > .975) drops[i] = 0;
+          drops[i]++;
+        }
+      }
+      raf = requestAnimationFrame(matrix);
+    }
+    function setBg(name) {
+      cancelAnimationFrame(raf);
+      body.setAttribute("data-bg", name);
+      try { localStorage.setItem("bg", name); } catch (e) {}
+      document.querySelectorAll("#bgMenu button").forEach(function (b) { b.classList.toggle("on", b.dataset.bg === name); });
+      size(); init(); ctx.clearRect(0, 0, cv.width, cv.height);
+      if (name === "galaxy") galaxy();
+      if (name === "matrix") { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cv.width, cv.height); raf = requestAnimationFrame(matrix); }
+    }
+    document.getElementById("bgBtn").onclick = function () { document.getElementById("bgMenu").classList.toggle("open"); };
+    document.querySelectorAll("#bgMenu button").forEach(function (b) {
+      b.onclick = function () { setBg(b.dataset.bg); document.getElementById("bgMenu").classList.remove("open"); };
+    });
+    let saved = "aurora"; try { saved = localStorage.getItem("bg") || "aurora"; } catch (e) {}
+    setBg(saved);
+  </script>
+
+  <script src="baremux/index.js"></script>
+  <script src="uv/uv.bundle.js"></script>
+  <script src="uv/uv.config.js"></script>
+  <script src="register-sw.js"></script>
+  <script src="search.js"></script>
+  <script src="index.js"></script>
+</body>
 </html>
